@@ -1,0 +1,47 @@
+# Default configuration for Edge Vision Detection System
+
+system:
+  camera_index: 0
+  frame_width: 1280
+  frame_height: 720
+  display: true
+  headless: false
+  save_annotated: false
+  annotated_output_dir: ../data/annotated
+  video_source: null
+  demo_video: ../data/samples/humans-10s.mp4
+  camera_backend: opencv
+  max_queue_size: 4
+
+detection:
+  backend: yolov8
+  model_path: ../models/yolov8n.pt
+  yolov8_model_path: ../models/yolov8n.pt
+  rtdetr_model_path: ../models/rtdetr-l.pt
+  targets:
+    - person
+    - dog
+    - cat
+    - cow
+    - horse
+    - sheep
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  device: auto
+  stream_buffer: false
+
+logging:
+  level: INFO
+  json_indent: null
+  utc: true
+
+alerts:
+  enabled: false
+  gpio_pin: 17
+  active_high: true
+  flash_duration_ms: 500
+  cooldown_seconds: 5
+
+profiling:
+  enabled: false
+  window_size: 30

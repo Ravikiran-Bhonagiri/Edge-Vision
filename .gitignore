@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Downloaded weights and videos
+models/*.pt
+!models/.gitkeep
+data/source_videos/
+data/samples/*.mp4
+!data/samples/.gitkeep
+
+# Misc
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# Prompt specifications (generated)
+VISION-IP-EXPERT.md
+VISION-IP-GENERAL.md
+VISION-IP-GENERAL-UPDATED.md
